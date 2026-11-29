@@ -8,13 +8,87 @@ const posthogConfig = new pulumi.Config('posthog');
 const posthogKey = posthogConfig.requireSecret('key');
 const posthogHost = posthogConfig.require('host');
 
-// Not referenced: kept as an implicit assertion that the hosted zone exists
-// before Amplify is pointed at the domain. Underscore-prefixed to match the
-// eslint varsIgnorePattern.
-const _zone = aws.route53.getZone({ name: domain, privateZone: false });
+const zone = aws.route53.getZoneOutput({ name: domain, privateZone: false });
 
 const acct = pulumi.output(aws.getCallerIdentity({})).accountId;
 const region = pulumi.output(aws.getRegion({})).region;
+
+// Route 53 signs only with a KMS key in us-east-1, and the registrar's API lives there too.
+const usEast1 = new aws.Provider('us-east-1', { region: 'us-east-1' });
+
+const dnssecKeyPolicy = acct.apply((a) =>
+  JSON.stringify({
+    Version: '2012-10-17',
+    Statement: [
+      {
+        Sid: 'AccountAdministersKey',
+        Effect: 'Allow',
+        Principal: { AWS: `arn:aws:iam::${a}:root` },
+        Action: 'kms:*',
+        Resource: '*',
+      },
+      {
+        Sid: 'Route53SignsWithKey',
+        Effect: 'Allow',
+        Principal: { Service: 'dnssec-route53.amazonaws.com' },
+        Action: ['kms:DescribeKey', 'kms:GetPublicKey', 'kms:Sign'],
+        Resource: '*',
+        Condition: {
+          StringEquals: { 'aws:SourceAccount': a },
+          ArnLike: { 'aws:SourceArn': 'arn:aws:route53:::hostedzone/*' },
+        },
+      },
+      {
+        Sid: 'Route53CreatesGrants',
+        Effect: 'Allow',
+        Principal: { Service: 'dnssec-route53.amazonaws.com' },
+        Action: 'kms:CreateGrant',
+        Resource: '*',
+        Condition: { Bool: { 'kms:GrantIsForAWSResource': 'true' } },
+      },
+    ],
+  }),
+);
+
+const dnssecKey = new aws.kms.Key(
+  'dnssec',
+  {
+    description: `DNSSEC key-signing key for ${domain}`,
+    customerMasterKeySpec: 'ECC_NIST_P256',
+    keyUsage: 'SIGN_VERIFY',
+    deletionWindowInDays: 7,
+    policy: dnssecKeyPolicy,
+  },
+  { provider: usEast1 },
+);
+
+const keySigningKey = new aws.route53.KeySigningKey('dnssec', {
+  hostedZoneId: zone.zoneId,
+  keyManagementServiceArn: dnssecKey.arn,
+  name: 'main',
+});
+
+const zoneSigning = new aws.route53.HostedZoneDnsSec(
+  'dnssec',
+  { hostedZoneId: zone.zoneId },
+  { dependsOn: [keySigningKey] },
+);
+
+// Publish the DS record only once the zone serves its DNSKEY; unpublish it and wait out its TTL before removing the signing.
+if (cfg.getBoolean('dnssecPublishDs')) {
+  new aws.route53domains.DelegationSignerRecord(
+    'dnssec',
+    {
+      domainName: domain,
+      signingAttributes: {
+        algorithm: keySigningKey.signingAlgorithmType,
+        flags: keySigningKey.flag,
+        publicKey: keySigningKey.publicKey,
+      },
+    },
+    { provider: usEast1, dependsOn: [zoneSigning] },
+  );
+}
 
 // Only Amplify apps in this account and region may assume the role.
 const serviceRoleTrust = pulumi.all([acct, region]).apply(([a, r]) =>
