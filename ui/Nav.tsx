@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { Mail, FileUser } from 'lucide-react';
+import { ArrowUpRight, Mail, FileUser } from 'lucide-react';
 import Image from 'next/image';
 import useScrollSpy from '@/lib/hooks/useScrollSpy.hook';
 import { clsx } from 'clsx';
@@ -34,6 +34,12 @@ export default function Nav({ showWriting }: { showWriting: boolean }) {
         platforms underneath them. Based in Porto, working remotely across EU
         and US time zones.
       </p>
+      <Link
+        href='/services'
+        className='text-accent-soft mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-900/20 px-4 text-sm font-medium ring-1 ring-emerald-700/50 hover:text-emerald-200 hover:ring-emerald-500/60'
+      >
+        Work with me <ArrowUpRight className='h-4 w-4' />
+      </Link>
       <nav className='mt-10 hidden lg:block'>
         <ul className='space-y-2'>
           {items.map((item) => {

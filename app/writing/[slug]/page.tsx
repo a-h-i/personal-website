@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { formatDate, getPost, getPosts, getSeries } from '@/lib/writing';
+import { getService } from '@/lib/services';
+import ServiceLine from '@/ui/writing/ServiceLine';
 
 export const dynamicParams = false;
 
@@ -47,6 +49,7 @@ export default async function PostPage({ params }: Props) {
   const position = series.findIndex((part) => part.slug === post.slug);
   const previous = series[position - 1];
   const next = series[position + 1];
+  const service = post.service ? getService(post.service) : undefined;
 
   return (
     <article>
@@ -131,6 +134,8 @@ export default async function PostPage({ params }: Props) {
           )}
         </aside>
       )}
+
+      {service && <ServiceLine service={service} first={!post.series} />}
 
       <p className='text-ink mt-10 text-sm'>
         Written by{' '}

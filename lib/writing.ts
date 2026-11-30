@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import matter from 'gray-matter';
+import { getService, services, ServiceSlug } from '@/lib/services';
 
 export interface Post {
   slug: string;
@@ -10,6 +11,7 @@ export interface Post {
   date: Date;
   updated?: Date;
   series?: { name: string; part: number };
+  service?: ServiceSlug;
   draft: boolean;
   minutes: number;
 }
@@ -44,6 +46,11 @@ function readPost(slug: string): Post {
   ) {
     fail('"series" needs a name and a whole-number part');
   }
+  if (data.service !== undefined && !getService(data.service)) {
+    fail(
+      `"service" must be one of ${services.map((service) => service.slug).join(', ')}`,
+    );
+  }
   return {
     slug,
     title: data.title,
@@ -52,6 +59,7 @@ function readPost(slug: string): Post {
     date: data.date,
     updated: data.updated,
     series: data.series,
+    service: data.service,
     draft: data.draft === true,
     minutes: Math.max(
       1,

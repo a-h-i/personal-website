@@ -17,6 +17,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.8,
     },
+    {
+      url: `${host}/services`,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
     ...posts.map((post) => ({
       url: `${host}/writing/${post.slug}`,
       lastModified: post.updated ?? post.date,
