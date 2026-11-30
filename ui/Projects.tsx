@@ -2,6 +2,15 @@ import ProjectItem, { ProjectItemProps } from '@/ui/ProjectItem';
 
 const projects: ProjectItemProps[] = [
   {
+    title: 'autark8s',
+    link: 'https://github.com/a-h-i/autark8s',
+    tags: ['Kubernetes', 'Talos Linux', 'FluxCD', 'OpenTofu', 'Ansible'],
+    description: `
+        Kubernetes on servers you run yourself, with everything a server or a cluster runs described in one Git repository.
+        A starting point for bare metal without a cloud provider's control plane.
+        `,
+  },
+  {
     title: 'Bugsink App for Grafana',
     link: 'https://github.com/a-h-i/grafana-bugsink-app',
     tags: ['Go', 'TypeScript', 'React', 'Grafana', 'Observability'],

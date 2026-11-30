@@ -8,11 +8,10 @@ import { RESUME_HREF } from '@/lib/resume';
 
 const navItems = [
   { name: 'About', href: '#about' },
+  { name: 'Work', href: '#work' },
   { name: 'Writing', href: '#writing' },
-  { name: 'Stack', href: '#stack' },
-  { name: 'Experience', href: '#experience' },
   { name: 'Projects', href: '#projects' },
-  { name: 'Certifications', href: '#certifications' },
+  { name: 'Stack', href: '#stack' },
 ];
 
 const sectionIds = navItems.map((item) => item.href.replace('#', ''));
@@ -29,12 +28,10 @@ export default function Nav({ showWriting }: { showWriting: boolean }) {
       </h1>
       <p className='text-muted mt-2'>Senior Full‑Stack & Platform Engineer</p>
       <p className='text-ink mt-4 max-w-sm'>
-        Over a decade owning complex features end to end — real-time and
-        AI-powered web products, high-throughput services, and the Kubernetes
-        platforms underneath them. Based in Porto, working remotely across EU
-        and US time zones.
+        Real-time and AI-powered web products, high-throughput services, and the
+        Kubernetes platforms underneath them. Porto, Portugal · remote.
       </p>
-      <div className='mt-5 flex flex-wrap items-center gap-x-5 gap-y-1'>
+      <div className='mt-5 flex flex-wrap items-center gap-3'>
         <Link
           href='/services'
           className='text-accent-soft inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-900/20 px-4 text-sm font-medium ring-1 ring-emerald-700/50 hover:text-emerald-200 hover:ring-emerald-500/60'
@@ -43,9 +40,9 @@ export default function Nav({ showWriting }: { showWriting: boolean }) {
         </Link>
         <a
           href={RESUME_HREF}
-          className='text-accent-soft inline-flex min-h-11 items-center gap-2 text-sm font-medium hover:text-emerald-200'
+          className='text-ink ring-rule hover:text-heading inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium ring-1 hover:ring-white/30'
         >
-          View full résumé <ArrowUpRight className='h-4 w-4' />
+          Full résumé <ArrowUpRight className='h-4 w-4' />
         </a>
       </div>
       <nav className='mt-10 hidden lg:block'>

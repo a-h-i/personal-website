@@ -13,7 +13,7 @@ export default function About() {
         environmental portrait. Framed like the site's cards so it belongs.
         priority because this is the first section, so it is the LCP element.
       */}
-      <div className='ring-line mt-6 overflow-hidden rounded-xl ring-1'>
+      <div className='ring-line rounded-card mt-6 overflow-hidden ring-1'>
         <Image
           src={me}
           alt='Ahmed H. Ismail on a city street, looking at the camera'
@@ -25,56 +25,33 @@ export default function About() {
       </div>
       <div className='text-ink mt-6 space-y-4 leading-relaxed'>
         <p>
-          I’m Ahmed, a product-minded senior full-stack and platform engineer
-          with over a decade of owning complex features end to end, across
-          modern web products and high-throughput services. I’m based in Porto,
-          with reliable overlap for EU and US time zones.
+          I’m Ahmed. I build web products end to end, and the platforms they run
+          on. I have been doing it for over a decade, and I’m based in Porto,
+          working with teams across the EU and the US.
         </p>
         <p>
-          Most of my career has been in startups and in companies that run like
-          one, whatever their size: real accountability, room to take initiative
-          and a fast pace. That’s where I do my best work, and I like the
-          controlled chaos and the pressure that comes with it.
+          Most of my career has been in startups, or in more established
+          companies that still have that culture: real accountability, room to
+          take initiative and a fast pace. That’s where I’m at my best, and I
+          like the controlled chaos and the pressure that comes with it. I find
+          the gaps in our product and our processes, pitch solutions and work
+          them out with the team, and I put first the changes that give the
+          business the most for the effort they take.
         </p>
         <p>
-          I’ve led engineering teams of up to five, owning architecture, hiring
-          and delivery, and bootstrapped an engineering department from scratch
-          — CI/CD, testing standards, and the processes a growing team runs on.
-          Lately that has meant real-time and AI-powered products in React,
-          Next.js, Node.js and NestJS, with Dify workflows and knowledge bases
-          in production, and LangChain and LangGraph, shipped with sensible
-          guardrails.
+          I like owning features from start to finish, not just as a profile
+          line. I really do geek out on observability, telemetry, load tests and
+          cost optimization. I love designing systems to scale, then watching
+          the design handle real load. Most of what I’m proud of started as
+          something that worked fine until our needs outgrew it.
         </p>
         <p>
-          On the data side: custom search relevance in Elasticsearch,
-          high-throughput messaging with Kafka and Redis Streams, advanced
-          modeling in Postgres and TimescaleDB, and Python pipelines for data
-          engineering, cleanup and reporting. I tune SQL, navigate traces and
-          profile hot paths, adding caching and purpose-built indexes where they
-          earn their keep — and I hold SSE and WebSocket interfaces to strict
-          p95 targets, verified through load testing and monitored in
-          production.
-        </p>
-        <p>
-          I run Kubernetes with GitOps via FluxCD, in the cloud and on bare
-          metal: servers set up with Ansible, Talos Linux nodes created with
-          OpenTofu, Cilium networking with default-deny policies, and secrets
-          encrypted in Git with SOPS. In the cloud I describe infrastructure in
-          Pulumi and Terraform. I back it all with comprehensive automated
-          testing and deep observability through OpenTelemetry, Prometheus,
-          Grafana, Mimir, Loki, Tempo, Jaeger and Sentry. PostHog covers usage
-          analytics, A/B testing, feature flags and gradual rollouts, so
-          decisions are driven by data rather than opinion.
-        </p>
-        <p>
-          I’m security-minded by habit — input validation, authorization
-          boundaries, sensible rate limits, secret rotation and OWASP best
-          practices — and I have led ISO 27001 compliance work and shipped
-          payment systems under Central Bank of Egypt regulation. I also have
-          on-chain experience across Ethereum, Polygon, Aptos and Tari, mostly
-          with ethers.js and viem, and have worked professionally in C++, Python
-          and Ruby. I prefer small PRs, trunk-based development, strong tests
-          and clear SLOs.
+          Lately that has meant AI-powered products shipped with sensible
+          guardrails, a move from the cloud to our own bare metal, and leading
+          engineering teams. I care about tests, observability, disaster
+          recovery plans and writing things down, because they are what let a
+          small team move fast without breaking what its customers rely on. That
+          matters even more now that so much code is written with AI.
         </p>
       </div>
     </section>
