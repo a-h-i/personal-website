@@ -61,6 +61,30 @@ function writeConsent(consent: Consent) {
   listeners.forEach((listener) => listener());
 }
 
+// The library names everything it stores after the project key.
+function isAnalyticsKey(key: string) {
+  return key.includes(process.env.NEXT_PUBLIC_POSTHOG_KEY!);
+}
+
+// Removes what the analytics library stored while analytics was accepted.
+function clearAnalyticsStorage() {
+  for (const storage of [localStorage, sessionStorage]) {
+    Object.keys(storage)
+      .filter(isAnalyticsKey)
+      .forEach((key) => storage.removeItem(key));
+  }
+  const labels = window.location.hostname.split('.');
+  const domains = labels.map((_, index) => labels.slice(index).join('.'));
+  for (const cookie of document.cookie.split('; ')) {
+    const name = cookie.split('=')[0];
+    if (!isAnalyticsKey(name)) continue;
+    document.cookie = `${name}=; Max-Age=0; path=/`;
+    for (const domain of domains) {
+      document.cookie = `${name}=; Max-Age=0; path=/; domain=.${domain}`;
+    }
+  }
+}
+
 export default function ConsentProvider({
   children,
 }: {
@@ -79,26 +103,30 @@ export default function ConsentProvider({
   const bannerOpen = consent === null && !dismissed;
 
   useEffect(() => {
-    if (!consent) return;
+    if (consent === undefined) return;
 
-    if (!initialized.current) {
-      posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY!, {
-        api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST!,
-        autocapture: true,
-        capture_pageview: true,
-        capture_pageleave: true,
-        persistence: consent.analytics ? 'localStorage+cookie' : 'memory',
-      });
-      initialized.current = true;
-    } else if (!consent.analytics && initialized.current) {
-      posthog.opt_out_capturing();
-      posthog.set_config({ persistence: 'memory' });
-      initialized.current = false;
-    } else if (consent.analytics && initialized.current) {
-      posthog.opt_in_capturing();
-      initialized.current = true;
-      posthog.set_config({ persistence: 'localStorage+cookie' });
+    if (consent?.analytics) {
+      if (!initialized.current) {
+        posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY!, {
+          api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST!,
+          autocapture: true,
+          capture_pageview: true,
+          capture_pageleave: true,
+          disable_session_recording: true,
+          persistence: 'localStorage+cookie',
+        });
+        initialized.current = true;
+      }
+      return;
     }
+
+    if (initialized.current) {
+      // The library cannot be shut down in place, so stop it and start the page clean.
+      posthog.opt_out_capturing();
+      window.location.reload();
+      return;
+    }
+    clearAnalyticsStorage();
   }, [consent]);
 
   return (

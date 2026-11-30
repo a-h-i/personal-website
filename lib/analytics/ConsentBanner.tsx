@@ -23,8 +23,10 @@ export default function ConsentBanner(props: ConesnetBannerProps) {
               Privacy & cookies
             </h2>
             <p className='text-ink mt-1 text-sm'>
-              We use analytics (PostHog) to understand visits, referrers, and
-              interaction.
+              We use analytics to understand visits, referrers, and interaction.{' '}
+              <a href='/privacy' className='text-accent-soft hover:underline'>
+                Privacy notice
+              </a>
             </p>
           </div>
         </div>
