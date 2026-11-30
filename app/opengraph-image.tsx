@@ -30,6 +30,7 @@ export default async function OpengraphImage() {
       */}
       <img
         src={photoSrc}
+        alt=''
         width={size.width}
         height={size.height}
         style={{
