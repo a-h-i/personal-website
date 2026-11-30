@@ -16,11 +16,8 @@ const navItems = [
 
 const sectionIds = navItems.map((item) => item.href.replace('#', ''));
 
-export default function Nav({ showWriting }: { showWriting: boolean }) {
+export default function Nav() {
   const activeId = useScrollSpy(sectionIds);
-  const items = navItems.filter(
-    (item) => showWriting || item.name !== 'Writing',
-  );
   return (
     <aside className='lg:sticky lg:top-16 lg:self-start'>
       <h1 className='text-3xl font-bold tracking-tight sm:text-4xl'>
@@ -47,7 +44,7 @@ export default function Nav({ showWriting }: { showWriting: boolean }) {
       </div>
       <nav className='mt-10 hidden lg:block'>
         <ul className='space-y-2'>
-          {items.map((item) => {
+          {navItems.map((item) => {
             const isActive = activeId === item.href.replace('#', '');
             return (
               <li key={item.name}>
