@@ -83,7 +83,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang='en' className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html
+      lang='en'
+      data-scroll-behavior='smooth'
+      className={`${geistSans.variable} ${geistMono.variable}`}
+    >
       <body className='bg-page text-muted min-h-screen antialiased selection:bg-teal-300 selection:text-teal-900'>
         <ConsentProvider>{children}</ConsentProvider>
       </body>
