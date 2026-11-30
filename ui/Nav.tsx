@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { ArrowUpRight, Mail, FileUser } from 'lucide-react';
+import { ArrowUpRight, Mail } from 'lucide-react';
 import Image from 'next/image';
 import useScrollSpy from '@/lib/hooks/useScrollSpy.hook';
 import { clsx } from 'clsx';
@@ -34,12 +34,20 @@ export default function Nav({ showWriting }: { showWriting: boolean }) {
         platforms underneath them. Based in Porto, working remotely across EU
         and US time zones.
       </p>
-      <Link
-        href='/services'
-        className='text-accent-soft mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-900/20 px-4 text-sm font-medium ring-1 ring-emerald-700/50 hover:text-emerald-200 hover:ring-emerald-500/60'
-      >
-        Work with me <ArrowUpRight className='h-4 w-4' />
-      </Link>
+      <div className='mt-5 flex flex-wrap items-center gap-x-5 gap-y-1'>
+        <Link
+          href='/services'
+          className='text-accent-soft inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-900/20 px-4 text-sm font-medium ring-1 ring-emerald-700/50 hover:text-emerald-200 hover:ring-emerald-500/60'
+        >
+          Work with me <ArrowUpRight className='h-4 w-4' />
+        </Link>
+        <a
+          href={RESUME_HREF}
+          className='text-accent-soft inline-flex min-h-11 items-center gap-2 text-sm font-medium hover:text-emerald-200'
+        >
+          View full résumé <ArrowUpRight className='h-4 w-4' />
+        </a>
+      </div>
       <nav className='mt-10 hidden lg:block'>
         <ul className='space-y-2'>
           {items.map((item) => {
@@ -114,13 +122,6 @@ export default function Nav({ showWriting }: { showWriting: boolean }) {
           className='bg-accent-strong ring-line hover:text-heading rounded-md p-2 ring-1 transition hover:ring-white'
         >
           <Image alt='medium' src='/medium.svg' width={16} height={16} />
-        </a>
-        <a
-          href={RESUME_HREF}
-          aria-label='Resume'
-          className='bg-accent-strong ring-line hover:text-heading rounded-md p-2 ring-1 transition hover:ring-white'
-        >
-          <FileUser color='black' className='h-4 w-4' />
         </a>
       </div>
     </aside>
