@@ -1,7 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { clsx } from 'clsx';
-import { RESUME_HREF } from '@/lib/resume';
+import ReadingNav from '@/ui/ReadingNav';
+import SiteFooter from '@/ui/SiteFooter';
 
 export default function ReadingShell({
   width,
@@ -24,27 +25,10 @@ export default function ReadingShell({
         >
           Ahmed H. Ismail
         </Link>
-        <nav className='flex gap-5 text-sm'>
-          <Link href='/writing' className='hover:text-heading'>
-            Writing
-          </Link>
-          <Link href='/services' className='hover:text-heading'>
-            Services
-          </Link>
-          <a href={RESUME_HREF} className='hover:text-heading'>
-            Résumé
-          </a>
-        </nav>
+        <ReadingNav />
       </header>
       <main className='mt-12 md:mt-16'>{children}</main>
-      <footer className='border-line mt-20 flex justify-between gap-4 border-t pt-6 text-sm'>
-        <Link href='/' className='hover:text-heading'>
-          ahm3dhisham.com
-        </Link>
-        <a href='/writing/feed.xml' className='hover:text-heading'>
-          RSS
-        </a>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
