@@ -90,6 +90,64 @@ if (cfg.getBoolean('dnssecPublishDs')) {
   );
 }
 
+// A name holds one TXT record set: every TXT value for the bare domain belongs in this list.
+const apexTxtValues = [
+  'zoho-verification=zb26606878.zmverify.zoho.eu',
+  'v=spf1 include:zohomail.eu ~all',
+];
+
+new aws.route53.Record('apex-txt', {
+  zoneId: zone.zoneId,
+  name: domain,
+  type: 'TXT',
+  ttl: 300,
+  records: apexTxtValues,
+});
+
+new aws.route53.Record('apex-mx', {
+  zoneId: zone.zoneId,
+  name: domain,
+  type: 'MX',
+  ttl: 3600,
+  records: ['10 mx.zoho.eu', '20 mx2.zoho.eu', '50 mx3.zoho.eu'],
+});
+
+new aws.route53.Record('dkim-zoho-mail', {
+  zoneId: zone.zoneId,
+  name: `zmail._domainkey.${domain}`,
+  type: 'TXT',
+  ttl: 3600,
+  records: [
+    'v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCL8IzMlKK6NccKEgSIQ6sjv7uz1n7ZQJhUh9hKlRjjv31myXYWZdw85/+x3sBoINuN9DL2mNlYSIhn/cHXeUxm9AFD8L6oFhu5K7Z9PbgTb6n80nUf5Rs2cDNIDt0N+EN557iJFK1hmu+WXMGmz1j45qXLJRM4xZouT0ckmnAZYQIDAQAB',
+  ],
+});
+
+new aws.route53.Record('dkim-zeptomail', {
+  zoneId: zone.zoneId,
+  name: `2923132._domainkey.${domain}`,
+  type: 'TXT',
+  ttl: 3600,
+  records: [
+    'k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCE/2h3zcAw1w7GIxUpfrdXBAZCTkLPn0uUuljeY5ZWHlBmxpwT02U/LhTInojAbQyOARuaSZVSwTSYZMaq/1V36G6fu+0FbrKmy9zf7CDhC+ExbEJFSkNVE8g8D+X0ldMSagWjQWkM2/xTVmtxRPjcReODco6vUiDrSAyBf23tbQIDAQAB',
+  ],
+});
+
+new aws.route53.Record('bounce-zeptomail', {
+  zoneId: zone.zoneId,
+  name: `bounce-zem.${domain}`,
+  type: 'CNAME',
+  ttl: 3600,
+  records: ['cluster89.zeptomail.eu'],
+});
+
+new aws.route53.Record('dmarc', {
+  zoneId: zone.zoneId,
+  name: `_dmarc.${domain}`,
+  type: 'TXT',
+  ttl: 3600,
+  records: ['v=DMARC1; p=quarantine'],
+});
+
 // Only Amplify apps in this account and region may assume the role.
 const serviceRoleTrust = pulumi.all([acct, region]).apply(([a, r]) =>
   JSON.stringify({
