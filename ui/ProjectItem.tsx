@@ -12,7 +12,7 @@ export default function ProjectItem(props: ProjectItemProps) {
   return (
     <a
       href={props.link}
-      className='group bg-surface ring-line rounded-xl p-5 ring-1 transition hover:ring-white/20'
+      className='group bg-surface ring-line rounded-card p-5 ring-1 transition hover:ring-white/20'
     >
       <div className='flex items-center justify-between'>
         <h3 className='text-base font-semibold group-hover:underline'>

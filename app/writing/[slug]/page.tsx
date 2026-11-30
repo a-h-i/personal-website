@@ -86,7 +86,7 @@ export default async function PostPage({ params }: Props) {
       </div>
 
       {post.series && (
-        <aside className='bg-surface ring-line mt-14 rounded-xl p-5 ring-1'>
+        <aside className='bg-surface ring-line rounded-card mt-14 p-5 ring-1'>
           <h2 className='text-accent text-sm font-semibold tracking-widest uppercase'>
             In this series
           </h2>

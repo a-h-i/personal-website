@@ -12,7 +12,7 @@ export default function Figure({ caption, wide, children }: FigureProps) {
   return (
     <figure
       className={clsx(
-        'not-prose bg-surface ring-line -mx-3 my-10 rounded-xl p-3 ring-1 sm:mx-0 sm:p-6',
+        'not-prose bg-surface ring-line rounded-card -mx-3 my-10 p-3 ring-1 sm:mx-0 sm:p-6',
         { 'lg:-mx-28': wide },
       )}
     >

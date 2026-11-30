@@ -13,7 +13,7 @@ export default function ServiceLine({
   return (
     <aside
       className={clsx(
-        'bg-surface ring-line rounded-xl p-5 ring-1',
+        'bg-surface ring-line rounded-card p-5 ring-1',
         first ? 'mt-14' : 'mt-6',
       )}
     >

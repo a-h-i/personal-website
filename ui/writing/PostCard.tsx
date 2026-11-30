@@ -5,7 +5,7 @@ export default function PostCard({ post }: { post: Post }) {
   return (
     <Link
       href={`/writing/${post.slug}`}
-      className='group bg-surface ring-line block rounded-xl p-5 ring-1 transition hover:ring-white/20'
+      className='group bg-surface ring-line rounded-card block p-5 ring-1 transition hover:ring-white/20'
     >
       <p className='text-muted text-xs'>
         <time dateTime={post.date.toISOString()}>{formatDate(post.date)}</time>

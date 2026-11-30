@@ -56,7 +56,7 @@ export default function ServicesPage() {
             <a
               key={moment.href}
               href={moment.href}
-              className='group bg-surface ring-line flex flex-col rounded-xl p-5 ring-1 transition hover:ring-white/20'
+              className='group bg-surface ring-line rounded-card flex flex-col p-5 ring-1 transition hover:ring-white/20'
             >
               <p className='text-heading text-lg leading-snug font-semibold'>
                 “{moment.quote}”
@@ -75,7 +75,7 @@ export default function ServicesPage() {
             offered as fixed-scope engagements through my company in Porto, to
             clients in the EU and the US.
           </p>
-          <div className='rounded-xl p-5 ring-1 ring-emerald-700/50'>
+          <div className='rounded-card p-5 ring-1 ring-emerald-700/50'>
             <p className='text-accent text-sm font-semibold tracking-widest uppercase'>
               Founding clients
             </p>
@@ -117,7 +117,7 @@ export default function ServicesPage() {
       <SplitSection title='Start a conversation'>
         <a
           href={CONTACT_HREF}
-          className='bg-accent text-page hover:bg-accent-soft inline-flex min-h-12 items-center gap-2.5 rounded-lg px-5 font-semibold'
+          className='bg-accent text-page hover:bg-accent-soft inline-flex min-h-12 items-center gap-2.5 rounded-full px-5 font-semibold'
         >
           <Mail aria-hidden className='h-[1.125rem] w-[1.125rem]' />
           {CONTACT_EMAIL}

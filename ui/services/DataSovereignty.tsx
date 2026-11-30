@@ -60,7 +60,7 @@ export default function DataSovereignty() {
         {products.map((item) => (
           <div
             key={item.name}
-            className='bg-surface ring-line rounded-xl p-5 ring-1'
+            className='bg-surface ring-line rounded-card p-5 ring-1'
           >
             <h3 className='text-heading text-base font-semibold'>
               {item.name}
@@ -74,7 +74,7 @@ export default function DataSovereignty() {
         ))}
       </div>
 
-      <div className='mt-7 rounded-xl p-5 ring-1 ring-emerald-700/50'>
+      <div className='rounded-card mt-7 p-5 ring-1 ring-emerald-700/50'>
         <p className='text-accent text-sm font-semibold tracking-widest uppercase'>
           After the report
         </p>
@@ -93,7 +93,7 @@ export default function DataSovereignty() {
         {foundations.map((item) => (
           <div
             key={item.name}
-            className='bg-surface ring-line rounded-xl p-5 ring-1'
+            className='bg-surface ring-line rounded-card p-5 ring-1'
           >
             <h3 className='text-heading text-base font-semibold'>
               {item.name}
@@ -106,7 +106,7 @@ export default function DataSovereignty() {
         Scoped and priced after a short call, or from the assessment.
       </p>
 
-      <div className='ring-rule mt-7 rounded-xl p-5 ring-1'>
+      <div className='ring-rule rounded-card mt-7 p-5 ring-1'>
         <p className='text-muted text-sm font-semibold tracking-widest uppercase'>
           What it is not
         </p>

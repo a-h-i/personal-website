@@ -13,7 +13,7 @@ export default function TechTag(props: TechTagProps) {
   return (
     <span
       className={clsx(
-        'text-accent-soft rounded-full bg-emerald-900/20 px-2.5 py-1 text-xs ring-1 ring-emerald-700/30',
+        'text-accent-soft rounded-inset bg-emerald-900/20 px-2.5 py-1 text-xs ring-1 ring-emerald-700/30',
         { capitalize: !props.exact },
       )}
     >

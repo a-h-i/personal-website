@@ -106,7 +106,7 @@ export default function Stack() {
       <h2 className='text-accent text-sm font-semibold tracking-widest uppercase'>
         Core Stack
       </h2>
-      <dl className='bg-surface ring-line mt-6 divide-y divide-white/5 rounded-xl ring-1'>
+      <dl className='bg-surface ring-line rounded-card mt-6 divide-y divide-white/5 ring-1'>
         {stack.map((group) => (
           <div
             key={group.label}

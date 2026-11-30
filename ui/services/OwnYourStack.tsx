@@ -54,7 +54,7 @@ export default function OwnYourStack() {
         </>
       }
     >
-      <div className='rounded-xl bg-emerald-900/20 p-6 ring-1 ring-emerald-700/50'>
+      <div className='rounded-card bg-emerald-900/20 p-5 ring-1 ring-emerald-700/50'>
         <p className='text-accent text-sm font-semibold tracking-widest uppercase'>
           Start here
         </p>
@@ -74,7 +74,7 @@ export default function OwnYourStack() {
         </p>
         <a
           href={CONTACT_HREF}
-          className='bg-accent text-page hover:bg-accent-soft mt-4 inline-flex min-h-11 items-center rounded-lg px-4 text-sm font-semibold'
+          className='bg-accent text-page hover:bg-accent-soft rounded-inset mt-4 inline-flex min-h-11 items-center px-4 text-sm font-semibold'
         >
           Ask for an assessment
         </a>
@@ -84,7 +84,7 @@ export default function OwnYourStack() {
         {steps.map((step, index) => (
           <li
             key={step.name}
-            className='bg-surface ring-line flex gap-4 rounded-xl p-5 ring-1'
+            className='bg-surface ring-line rounded-card flex gap-4 p-5 ring-1'
           >
             <span className='text-accent text-sm leading-6 font-semibold'>
               {index + 1}
@@ -131,7 +131,7 @@ export default function OwnYourStack() {
         {CARE_TIERS.map((tier) => (
           <div
             key={tier.name}
-            className='bg-surface ring-line rounded-xl p-5 ring-1'
+            className='bg-surface ring-line rounded-card p-5 ring-1'
           >
             <h3 className='text-heading text-base font-semibold'>
               {tier.name}

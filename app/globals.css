@@ -19,6 +19,12 @@
   --color-accent-strong: oklch(69.6% 0.17 162.48);
 }
 
+/* A corner inside a card shares the card corner's centre: card radius minus the 1.25rem card padding. */
+@theme static {
+  --radius-card: 1.5rem;
+  --radius-inset: calc(var(--radius-card) - 1.25rem);
+}
+
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
