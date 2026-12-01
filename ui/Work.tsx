@@ -39,7 +39,7 @@ const stories: WorkStory[] = [
     where: 'Apadua · 2026',
     paragraphs: [
       'I designed, led and built the staffing part of our product: a client tenders positions, and vendors answer live with candidates. The feature was the easy half. The hard half was the boundary, because both sides look at the same tender while each holds commercial details the other must never see.',
-      'I shipped it in ten small slices, about 64 pull requests, with the sync between tenants built so that hidden fields never cross. Small slices meant every step got a real review and nothing large landed at once.',
+      'I shipped it in ten small slices, with the sync between tenants built so that hidden fields never cross. Small slices meant every step got a real review and nothing large landed at once.',
     ],
     tags: ['Django', 'Celery', 'Next.js'],
   },
