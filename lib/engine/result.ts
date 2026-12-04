@@ -70,7 +70,6 @@ interface RungSpec {
   scenarios?: Scenario[];
 }
 
-// Mock figures, to be replaced at the price review.
 const RUNGS: Record<RungKey, RungSpec> = {
   costSprint: {
     title: 'Cost sprint',

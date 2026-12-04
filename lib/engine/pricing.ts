@@ -1,3 +1,4 @@
+import { bookingUrl } from '@/lib/booking';
 import { slug } from '@/lib/engine/packs';
 import { Price, resultFor } from '@/lib/engine/result';
 import { getPriority } from '@/lib/priorities';
@@ -35,7 +36,8 @@ export interface PriceRow {
   duration: string;
   // Absent for the free call.
   price?: Price;
-  href?: string;
+  // The service's entry on the site; for the free call, its booking page.
+  href: string;
   // The rows that usually follow, by id.
   next: string[];
   cells: Cell[];
@@ -148,6 +150,7 @@ export function priceGraph(): GraphRow[] {
       name: 'Intro call',
       line: 'Tell me what you run and what you need. I tell you where I would start, or that you don’t need me.',
       duration: '20 minutes',
+      href: bookingUrl('intro'),
       next: [],
     },
   ];

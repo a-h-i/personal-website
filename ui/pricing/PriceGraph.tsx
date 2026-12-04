@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { clsx } from 'clsx';
+import { ArrowUpRight } from 'lucide-react';
 import {
   Cell,
   GraphRow,
@@ -15,6 +16,8 @@ const rail = 'relative w-5 shrink-0 sm:w-12';
 const stroke = 'bg-accent-soft/50 absolute';
 const kicker = 'text-muted text-sm font-semibold tracking-widest uppercase';
 const either = new Intl.ListFormat('en-GB', { type: 'disjunction' });
+const nameLink =
+  'decoration-accent/50 hover:text-accent-hover underline underline-offset-4 hover:decoration-current';
 
 function Point({ hollow = false }: { hollow?: boolean }) {
   return (
@@ -93,15 +96,21 @@ function Step({
     <div className='border-line grid gap-x-6 gap-y-1 border-t py-4 lg:grid-cols-[minmax(0,1fr)_11.5rem_15rem] lg:items-baseline'>
       <div>
         <h3 className='text-heading font-semibold'>
-          {row.href ? (
-            <Link
-              href={row.href}
-              className='decoration-accent/50 hover:text-accent-hover underline underline-offset-4 hover:decoration-current'
-            >
+          {row.price ? (
+            <Link href={row.href} className={nameLink}>
               {row.name}
             </Link>
           ) : (
-            row.name
+            <a
+              href={row.href}
+              target='_blank'
+              rel='noopener'
+              className={clsx(nameLink, 'inline-flex items-center gap-1')}
+            >
+              {row.name}
+              <ArrowUpRight aria-hidden className='text-accent-soft size-4' />
+              <span className='sr-only'> (book it, opens in a new tab)</span>
+            </a>
           )}
         </h3>
         <p className='text-ink mt-1 text-sm leading-relaxed'>{row.line}</p>
