@@ -9,6 +9,7 @@ const groups = [
       { name: 'Home', href: '/' },
       { name: 'Writing', href: '/writing' },
       { name: 'Services', href: '/services' },
+      { name: 'Pricing', href: '/pricing' },
       { name: 'RSS', href: '/writing/feed.xml' },
     ],
   },
@@ -32,7 +33,7 @@ const groups = [
 export default function SiteFooter() {
   return (
     <footer className='border-line mt-20 grid grid-cols-3 gap-x-6 gap-y-8 border-t pt-8 text-sm sm:grid-cols-[1fr_1fr_1fr_auto]'>
-      <nav className='contents'>
+      <nav aria-label='Footer' className='contents'>
         {groups.map((group) => (
           <div key={group.label}>
             <p className='text-muted text-xs tracking-widest uppercase'>

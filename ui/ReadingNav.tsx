@@ -7,12 +7,13 @@ import { RESUME_HREF } from '@/lib/resume';
 const pages = [
   { name: 'Writing', href: '/writing' },
   { name: 'Services', href: '/services' },
+  { name: 'Pricing', href: '/pricing' },
 ];
 
 export default function ReadingNav() {
   const pathname = usePathname();
   return (
-    <nav className='flex gap-5 text-sm'>
+    <nav aria-label='Primary' className='flex gap-5 text-sm'>
       {pages.map((page) => {
         const isActive =
           pathname === page.href || pathname.startsWith(`${page.href}/`);

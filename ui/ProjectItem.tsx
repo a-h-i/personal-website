@@ -10,15 +10,17 @@ export interface ProjectItemProps {
 
 export default function ProjectItem(props: ProjectItemProps) {
   return (
-    <a
-      href={props.link}
-      className='group bg-surface ring-line rounded-card p-5 ring-1 transition hover:ring-white/20'
-    >
+    <article className='group bg-surface border-line rounded-card relative border p-5 transition hover:border-white/20'>
       <div className='flex items-center justify-between'>
-        <h3 className='text-base font-semibold group-hover:underline'>
-          {props.title}
+        <h3 className='text-base font-semibold'>
+          <a
+            href={props.link}
+            className='after:rounded-card group-hover:underline after:absolute after:inset-0'
+          >
+            {props.title}
+          </a>
         </h3>
-        <ArrowUpRight className='text-muted h-4 w-4' />
+        <ArrowUpRight aria-hidden className='text-muted h-4 w-4' />
       </div>
       <p className='text-ink mt-2 text-sm'>{props.description}</p>
       <div className='mt-3 flex flex-wrap gap-2'>
@@ -26,6 +28,6 @@ export default function ProjectItem(props: ProjectItemProps) {
           <TechTag key={tag} name={tag} exact />
         ))}
       </div>
-    </a>
+    </article>
   );
 }

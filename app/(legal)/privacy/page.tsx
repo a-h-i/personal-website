@@ -1,3 +1,4 @@
+import { inlineLink } from '@/ui/actions';
 import type { Metadata } from 'next';
 import { COMPANY } from '@/lib/company';
 import { CONTACT_EMAIL } from '@/lib/services';
@@ -24,10 +25,7 @@ export default function PrivacyPage() {
       <p className={p}>
         This site is run by {COMPANY.name}, my company, registered in{' '}
         {COMPANY.seat}. It is responsible for the data described here. Write to{' '}
-        <a
-          href={`mailto:${CONTACT_EMAIL}`}
-          className='text-accent-soft hover:text-emerald-200'
-        >
+        <a href={`mailto:${CONTACT_EMAIL}`} className={inlineLink}>
           {CONTACT_EMAIL}
         </a>{' '}
         about anything on this page.

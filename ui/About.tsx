@@ -4,7 +4,11 @@ import me from '@/public/me_wide.jpg';
 export default function About() {
   return (
     <section id='about' className='scroll-mt-24'>
-      <h2 className='text-accent text-sm font-semibold tracking-widest uppercase'>
+      <h2
+        id='content'
+        tabIndex={-1}
+        className='text-accent scroll-mt-24 text-sm font-semibold tracking-widest uppercase outline-none'
+      >
         About
       </h2>
       {/*
@@ -13,12 +17,13 @@ export default function About() {
         environmental portrait. Framed like the site's cards so it belongs.
         priority because this is the first section, so it is the LCP element.
       */}
-      <div className='ring-line rounded-card mt-6 overflow-hidden ring-1'>
+      <div className='border-line rounded-card mt-6 overflow-hidden border'>
         <Image
           src={me}
           alt='Ahmed H. Ismail on a city street, looking at the camera'
           placeholder='blur'
-          priority
+          preload
+          fetchPriority='high'
           sizes='(min-width: 1152px) 704px, (min-width: 768px) 62vw, 100vw'
           className='h-auto w-full'
         />
@@ -31,8 +36,8 @@ export default function About() {
         </p>
         <p>
           Most of my career has been in startups, or in more established
-          companies that still have that culture: real accountability, room to
-          take initiative and a fast pace. That’s where I’m at my best, and I
+          companies that still have that culture, with real accountability, room
+          to take initiative and a fast pace. That’s where I’m at my best, and I
           like the controlled chaos and the pressure that comes with it. I find
           the gaps in our product and our processes, pitch solutions and work
           them out with the team, and I put first the changes that give the

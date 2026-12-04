@@ -1,3 +1,4 @@
+import { inlineLink } from '@/ui/actions';
 import type { Metadata } from 'next';
 import { COMPANY } from '@/lib/company';
 import { CONTACT_EMAIL } from '@/lib/services';
@@ -31,7 +32,7 @@ export default function CompanyPage() {
       <p className='text-ink mt-6 leading-relaxed'>
         This site and the services on it are offered through my company.
       </p>
-      <dl className='bg-surface ring-line rounded-card mt-8 divide-y divide-white/5 ring-1'>
+      <dl className='bg-surface border-line rounded-card mt-8 divide-y divide-white/5 border'>
         {details.map((item) => (
           <div
             key={item.label}
@@ -44,10 +45,7 @@ export default function CompanyPage() {
       </dl>
       <p className='text-ink mt-8 leading-relaxed'>
         Contact:{' '}
-        <a
-          href={`mailto:${CONTACT_EMAIL}`}
-          className='text-accent-soft hover:text-emerald-200'
-        >
+        <a href={`mailto:${CONTACT_EMAIL}`} className={inlineLink}>
           {CONTACT_EMAIL}
         </a>
       </p>

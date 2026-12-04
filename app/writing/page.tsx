@@ -40,7 +40,7 @@ export default function WritingIndex() {
         <ul className='mt-8 space-y-5'>
           {posts.map((post) => (
             <li key={post.slug}>
-              <PostCard post={post} />
+              <PostCard post={post} level={2} />
             </li>
           ))}
         </ul>

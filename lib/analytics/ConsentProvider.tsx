@@ -1,6 +1,5 @@
 'use client';
-import posthog from 'posthog-js';
-import { PostHogProvider } from 'posthog-js/react';
+import type { PostHog } from 'posthog-js';
 import React, {
   useEffect,
   useRef,
@@ -96,7 +95,8 @@ export default function ConsentProvider({
     getServerSnapshot,
   );
   const [dismissed, setDismissed] = useState(false);
-  const initialized = useRef(false);
+  const started = useRef(false);
+  const analytics = useRef<PostHog | null>(null);
 
   // Open only once consent is known to be absent, so the banner never renders
   // on the server or during hydration.
@@ -106,23 +106,27 @@ export default function ConsentProvider({
     if (consent === undefined) return;
 
     if (consent?.analytics) {
-      if (!initialized.current) {
-        posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY!, {
-          api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST!,
-          autocapture: true,
-          capture_pageview: true,
-          capture_pageleave: true,
-          disable_session_recording: true,
-          persistence: 'localStorage+cookie',
+      if (!started.current) {
+        started.current = true;
+        // Fetched only once analytics is accepted, so it is not in any page's first load.
+        void import('posthog-js').then(({ default: posthog }) => {
+          posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY!, {
+            api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST!,
+            autocapture: true,
+            capture_pageview: true,
+            capture_pageleave: true,
+            disable_session_recording: true,
+            persistence: 'localStorage+cookie',
+          });
+          analytics.current = posthog;
         });
-        initialized.current = true;
       }
       return;
     }
 
-    if (initialized.current) {
+    if (started.current) {
       // The library cannot be shut down in place, so stop it and start the page clean.
-      posthog.opt_out_capturing();
+      analytics.current?.opt_out_capturing();
       window.location.reload();
       return;
     }
@@ -130,7 +134,7 @@ export default function ConsentProvider({
   }, [consent]);
 
   return (
-    <PostHogProvider client={posthog}>
+    <>
       {children}
       <ConsentBanner
         open={bannerOpen}
@@ -140,6 +144,6 @@ export default function ConsentProvider({
           setDismissed(true);
         }}
       />
-    </PostHogProvider>
+    </>
   );
 }

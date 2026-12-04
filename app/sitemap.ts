@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
+    { url: `${host}/pricing`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${host}/company`, changeFrequency: 'yearly', priority: 0.2 },
     { url: `${host}/privacy`, changeFrequency: 'yearly', priority: 0.2 },
     ...posts.map((post) => ({

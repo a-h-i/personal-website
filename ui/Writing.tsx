@@ -21,7 +21,7 @@ export default function Writing() {
       <div className='mt-4'>
         <Link
           href='/writing'
-          className='text-accent-soft inline-flex items-center gap-2 text-sm hover:text-emerald-200'
+          className='text-accent-soft hover:text-accent-hover inline-flex items-center gap-2 text-sm'
         >
           All writing <ArrowUpRight className='h-4 w-4' />
         </Link>

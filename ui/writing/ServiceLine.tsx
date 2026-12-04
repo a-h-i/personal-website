@@ -13,7 +13,7 @@ export default function ServiceLine({
   return (
     <aside
       className={clsx(
-        'bg-surface ring-line rounded-card p-5 ring-1',
+        'bg-surface border-line rounded-card border p-5',
         first ? 'mt-14' : 'mt-6',
       )}
     >
@@ -26,8 +26,8 @@ export default function ServiceLine({
         {service.postLine}
       </p>
       <Link
-        href={`/services#${service.slug}`}
-        className='text-accent-soft mt-3 inline-flex items-center gap-2 text-sm hover:text-emerald-200'
+        href={service.href}
+        className='text-accent-soft hover:text-accent-hover mt-3 inline-flex items-center gap-2 text-sm'
       >
         See how it works <ArrowUpRight className='h-4 w-4' />
       </Link>

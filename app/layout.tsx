@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import React from 'react';
@@ -12,6 +12,7 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
   subsets: ['latin'],
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -77,6 +78,11 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
 };
 
+export const viewport: Viewport = {
+  colorScheme: 'dark',
+  themeColor: '#0f172b',
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -88,7 +94,7 @@ export default function RootLayout({
       data-scroll-behavior='smooth'
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
-      <body className='bg-page text-muted min-h-screen antialiased selection:bg-teal-300 selection:text-teal-900'>
+      <body className='bg-page text-muted selection:bg-accent-soft selection:text-page min-h-screen antialiased'>
         <ConsentProvider>{children}</ConsentProvider>
       </body>
     </html>

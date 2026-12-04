@@ -1,3 +1,4 @@
+import { inlineLink } from '@/ui/actions';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { RESUME_HREF } from '@/lib/resume';
@@ -18,7 +19,7 @@ const stories: WorkStory[] = [
     where: 'Apadua · 2026',
     paragraphs: [
       'When I joined, our infrastructure was described in code and still deployed by hand, from the laptops of the few people who held production credentials. Nothing was broken, which is exactly why nobody had touched it.',
-      'I wrote the platform that moved us off Azure and onto bare metal we rent ourselves: three Kubernetes clusters on five servers in the first month, all of it defined in Git, with every change passing 24 static checks and about 570 tests before it reaches a server. I am writing up how we got there, and a generic version of the platform is open source.',
+      'I wrote the platform that moved us off Azure and onto bare metal we rent ourselves. That was three Kubernetes clusters on five servers in the first month, all of it defined in Git, with every change passing 24 static checks and about 570 tests before it reaches a server. I am writing up how we got there, and a generic version of the platform is open source.',
     ],
     links: [
       { label: 'Read the series', href: '/writing' },
@@ -30,7 +31,7 @@ const stories: WorkStory[] = [
     title: 'Our AI, on infrastructure we control',
     where: 'Apadua · 2026',
     paragraphs: [
-      'I moved our AI features onto a Dify instance we host ourselves, and built the knowledge-base platform around it: product and staffing data as datasets, file ingestion, vendor search and streaming chat. It came with dashboards to watch it and network policies to fence it in, so the data our AI reads stays where the rest of our data lives.',
+      'I moved our AI features onto a Dify instance we host ourselves, and built the knowledge-base platform around it, with product and staffing data as datasets, file ingestion, vendor search and streaming chat. It came with dashboards to watch it and network policies to fence it in, so the data our AI reads stays where the rest of our data lives.',
     ],
     tags: ['Dify', 'FastAPI', 'pgvector', 'Kubernetes'],
   },
@@ -38,7 +39,7 @@ const stories: WorkStory[] = [
     title: 'Two companies, one tender, and fields the other must never see',
     where: 'Apadua · 2026',
     paragraphs: [
-      'I designed, led and built the staffing part of our product: a client tenders positions, and vendors answer live with candidates. The feature was the easy half. The hard half was the boundary, because both sides look at the same tender while each holds commercial details the other must never see.',
+      'I designed, led and built the staffing part of our product, where a client tenders positions and vendors answer live with candidates. The feature was the easy half. The hard half was the boundary, because both sides look at the same tender while each holds commercial details the other must never see.',
       'I shipped it in ten small slices, with the sync between tenants built so that hidden fields never cross. Small slices meant every step got a real review and nothing large landed at once.',
     ],
     tags: ['Django', 'Celery', 'Next.js'],
@@ -48,7 +49,7 @@ const stories: WorkStory[] = [
     where: 'Refound · 2025',
     paragraphs: [
       'I came in on a fixed-term contract as lead architect and team lead for an AI coaching product with about 5,000 active users, built on cooperating LangGraph agents with MCP and custom tools.',
-      'I led a team of five and set up what it runs on: the CI/CD pipeline, the testing standards, and the habits that let a small team ship agents to real users without holding its breath. A contract ends, so the goal was a team that keeps going without me.',
+      'I led a team of five and set up what it runs on, from the CI/CD pipeline and the testing standards to the habits that let a small team ship agents to real users without holding its breath. A contract ends, so the goal was a team that keeps going without me.',
     ],
     tags: ['LangGraph', 'MCP', 'Next.js', 'Python', 'Playwright'],
   },
@@ -74,7 +75,7 @@ const stories: WorkStory[] = [
 
 function StoryLink({ label, href }: { label: string; href: string }) {
   const className =
-    'text-accent-soft inline-flex items-center gap-2 text-sm hover:text-emerald-200';
+    'text-accent-soft inline-flex items-center gap-2 text-sm hover:text-accent-hover';
   const content = (
     <>
       {label} <ArrowUpRight className='h-4 w-4' />
@@ -100,10 +101,7 @@ export default function Work() {
       <p className='text-ink mt-6 leading-relaxed'>
         A few things I have built or led, and why they mattered to me. The full
         history, role by role, is in{' '}
-        <a
-          href={RESUME_HREF}
-          className='text-accent-soft hover:text-emerald-200'
-        >
+        <a href={RESUME_HREF} className={inlineLink}>
           my résumé
         </a>
         .
@@ -112,7 +110,7 @@ export default function Work() {
         {stories.map((story) => (
           <li
             key={story.title}
-            className='bg-surface ring-line rounded-card p-5 ring-1'
+            className='bg-surface border-line rounded-card border p-5'
           >
             <h3 className='text-heading text-lg leading-snug font-semibold'>
               {story.title}

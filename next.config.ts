@@ -34,7 +34,7 @@ const contentSecurityPolicy = [
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
-  "frame-ancestors 'self'",
+  "frame-ancestors 'none'",
 ].join('; ');
 
 const nextConfig: NextConfig = {
@@ -43,6 +43,16 @@ const nextConfig: NextConfig = {
   // Stops next dev from writing AGENTS.md and CLAUDE.md into the repo.
   agentRules: false,
   poweredByHeader: false,
+  async redirects() {
+    return [
+      ...['/prices', '/plans', '/packages'].map((source) => ({
+        source,
+        destination: '/pricing',
+        permanent: true,
+      })),
+      { source: '/products', destination: '/services', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

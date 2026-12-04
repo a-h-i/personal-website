@@ -17,12 +17,19 @@
   --color-accent: oklch(76.5% 0.177 163.223);
   --color-accent-soft: oklch(84.5% 0.143 164.978);
   --color-accent-strong: oklch(69.6% 0.17 162.48);
+  /* The accent's lightest and darkest steps: hovered link text, edges and tinted fills. */
+  --color-accent-hover: oklch(90.5% 0.093 164.15);
+  --color-accent-edge: oklch(50.8% 0.118 165.612);
+  --color-accent-deep: oklch(37.8% 0.077 168.94);
 }
 
-/* A corner inside a card shares the card corner's centre: card radius minus the 1.25rem card padding. */
+/* Cards and the images set among them: a bordered rectangle with a slightly rounded corner. */
 @theme static {
-  --radius-card: 1.5rem;
-  --radius-inset: calc(var(--radius-card) - 1.25rem);
+  --radius-card: 0.75rem;
+  /* Small marks inside a card: tags, ticks and badges. */
+  --radius-inset: 0.25rem;
+  /* Buttons and selectable rows: one step tighter than the card they sit in, never a pill. */
+  --radius-control: 0.5rem;
 }
 
 @theme inline {
@@ -30,10 +37,42 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Tailwind 4 leaves buttons with the default cursor; anything pressable gets the pointer, as links do. */
+@layer base {
+  /* The site has one, dark, theme: scrollbars, form controls and focus rings follow it. */
+  html {
+    color-scheme: dark;
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
 /* In-page links glide; the html attribute data-scroll-behavior keeps page-to-page navigation instant. */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+
+/* A disclosure slides open where the browser can animate to an intrinsic size, and opens at once elsewhere. */
+.disclosure::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.disclosure:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .disclosure::details-content {
+    transition:
+      block-size 0.3s ease-in-out,
+      content-visibility 0.3s allow-discrete;
   }
 }
 

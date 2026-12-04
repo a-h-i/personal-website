@@ -1,3 +1,4 @@
+import { inlineLink } from '@/ui/actions';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -68,7 +69,7 @@ export default async function PostPage({ params }: Props) {
         <p className='mt-5 text-sm'>
           <Link
             href='/'
-            className='text-ink hover:text-heading hover:underline'
+            className='text-ink decoration-rule hover:text-heading underline underline-offset-4 hover:decoration-current'
           >
             Ahmed H. Ismail
           </Link>
@@ -86,7 +87,7 @@ export default async function PostPage({ params }: Props) {
       </div>
 
       {post.series && (
-        <aside className='bg-surface ring-line rounded-card mt-14 p-5 ring-1'>
+        <aside className='bg-surface border-line rounded-card mt-14 border p-5'>
           <h2 className='text-accent text-sm font-semibold tracking-widest uppercase'>
             In this series
           </h2>
@@ -115,7 +116,7 @@ export default async function PostPage({ params }: Props) {
               {previous ? (
                 <Link
                   href={`/writing/${previous.slug}`}
-                  className='text-accent-soft hover:text-emerald-200'
+                  className='text-accent-soft hover:text-accent-hover'
                 >
                   ← Previous
                 </Link>
@@ -125,7 +126,7 @@ export default async function PostPage({ params }: Props) {
               {next && (
                 <Link
                   href={`/writing/${next.slug}`}
-                  className='text-accent-soft hover:text-emerald-200'
+                  className='text-accent-soft hover:text-accent-hover'
                 >
                   Next →
                 </Link>
@@ -139,7 +140,7 @@ export default async function PostPage({ params }: Props) {
 
       <p className='text-ink mt-10 text-sm'>
         Written by{' '}
-        <Link href='/' className='text-accent-soft hover:text-emerald-200'>
+        <Link href='/' className={inlineLink}>
           Ahmed H. Ismail
         </Link>
         , senior full-stack and platform engineer in Porto.

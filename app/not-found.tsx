@@ -1,4 +1,7 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+
+export const metadata: Metadata = { title: 'Page not found · Ahmed H. Ismail' };
 
 export default function NotFound() {
   return (
@@ -14,7 +17,7 @@ export default function NotFound() {
       </p>
       <Link
         href='/'
-        className='text-accent-soft mt-8 inline-block text-sm hover:text-emerald-200'
+        className='text-accent-soft hover:text-accent-hover mt-8 inline-block text-sm'
       >
         Back to the home page
       </Link>
