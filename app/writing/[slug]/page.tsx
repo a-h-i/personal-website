@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { formatDate, getPost, getPosts, getSeries } from '@/lib/writing';
 import { getService } from '@/lib/services';
+import { postJsonLd } from '@/lib/structuredData';
+import JsonLd from '@/ui/JsonLd';
 import ServiceLine from '@/ui/writing/ServiceLine';
 
 export const dynamicParams = false;
@@ -54,6 +56,7 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <article>
+      <JsonLd data={postJsonLd(post)} />
       <header>
         {post.series && (
           <p className='text-accent text-sm font-semibold'>
