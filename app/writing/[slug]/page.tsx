@@ -95,6 +95,21 @@ export default async function PostPage({ params }: Props) {
             In this series
           </h2>
           <p className='text-ink mt-2 text-sm'>{post.series.name}</p>
+          {post.series.project && (
+            <p className='text-ink mt-2 text-sm'>
+              The platform it describes is open source as{' '}
+              <a
+                href={post.series.project.url}
+                target='_blank'
+                rel='noopener'
+                className={inlineLink}
+              >
+                {post.series.project.name}
+                <span className='sr-only'> (opens in a new tab)</span>
+              </a>
+              .
+            </p>
+          )}
           <ol className='mt-4 space-y-2 text-sm'>
             {series.map((part) => (
               <li key={part.slug} className='flex gap-3'>

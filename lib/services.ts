@@ -2,6 +2,7 @@ export const CONTACT_EMAIL = 'contact@ahm3dhisham.com';
 export const CONTACT_HREF = `mailto:${CONTACT_EMAIL}?subject=Work%20with%20me`;
 
 export const AUTARK8S_REPO_URL = 'https://github.com/a-h-i/autark8s';
+export const AUTARK8S_SITE_URL = 'https://autark8s.org';
 
 export const FOUNDING_OFFER = { percentOff: 40, places: 3 };
 

@@ -2,7 +2,7 @@ import { inlineLink } from '@/ui/actions';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { RESUME_HREF } from '@/lib/resume';
-import { AUTARK8S_REPO_URL } from '@/lib/services';
+import { AUTARK8S_SITE_URL } from '@/lib/services';
 import TechTag from '@/ui/TechTag';
 
 interface WorkStory {
@@ -19,11 +19,11 @@ const stories: WorkStory[] = [
     where: 'Apadua · 2026',
     paragraphs: [
       'When I joined, our infrastructure was described in code and still deployed by hand, from the laptops of the few people who held production credentials. Nothing was broken, which is exactly why nobody had touched it.',
-      'I wrote the platform that moved us off Azure and onto bare metal we rent ourselves. That was three Kubernetes clusters on five servers in the first month, all of it defined in Git, with every change passing 24 static checks and about 570 tests before it reaches a server. I am writing up how we got there, and a generic version of the platform is open source.',
+      'I wrote the platform that moved us off Azure and onto bare metal we rent ourselves. That was three Kubernetes clusters on five servers in the first month, all of it defined in Git, with every change passing 24 static checks and about 570 tests before it reaches a server. I am writing up how we got there, and the platform is open source as autark8s.',
     ],
     links: [
       { label: 'Read the series', href: '/writing' },
-      { label: 'autark8s on GitHub', href: AUTARK8S_REPO_URL },
+      { label: 'autark8s.org', href: AUTARK8S_SITE_URL },
     ],
     tags: ['Kubernetes', 'Talos Linux', 'FluxCD', 'OpenTofu', 'Ansible'],
   },
@@ -40,7 +40,7 @@ const stories: WorkStory[] = [
     where: 'Apadua · 2026',
     paragraphs: [
       'I designed, led and built the staffing part of our product, where a client tenders positions and vendors answer live with candidates. The feature was the easy half. The hard half was the boundary, because both sides look at the same tender while each holds commercial details the other must never see.',
-      'I shipped it in ten small slices, with the sync between tenants built so that hidden fields never cross. Small slices meant every step got a real review and nothing large landed at once.',
+      'It started as one client’s request, before we had any designs, and it went live four weeks later, inside their renewal window. I shipped it in ten small slices, with the sync between tenants built so that hidden fields never cross. Small slices meant every step got a real review and nothing large landed at once.',
     ],
     tags: ['Django', 'Celery', 'Next.js'],
   },
@@ -48,7 +48,7 @@ const stories: WorkStory[] = [
     title: 'An engineering department, started from nothing',
     where: 'Refound · 2025',
     paragraphs: [
-      'I came in on a fixed-term contract as lead architect and team lead for an AI coaching product with about 5,000 active users, built on cooperating LangGraph agents with MCP and custom tools.',
+      'I came in on a fixed-term contract as lead architect and team lead for an AI coaching product built on cooperating LangGraph agents with MCP and custom tools. There was no engineering when I arrived, and four months later a paid beta served about 5,000 paying users.',
       'I led a team of five and set up what it runs on, from the CI/CD pipeline and the testing standards to the habits that let a small team ship agents to real users without holding its breath. A contract ends, so the goal was a team that keeps going without me.',
     ],
     tags: ['LangGraph', 'MCP', 'Next.js', 'Python', 'Playwright'],

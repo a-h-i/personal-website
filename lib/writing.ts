@@ -10,7 +10,11 @@ export interface Post {
   summary: string;
   date: Date;
   updated?: Date;
-  series?: { name: string; part: number };
+  series?: {
+    name: string;
+    part: number;
+    project?: { name: string; url: string };
+  };
   service?: ServiceSlug;
   draft: boolean;
   minutes: number;
@@ -45,6 +49,13 @@ function readPost(slug: string): Post {
       !Number.isInteger(data.series?.part))
   ) {
     fail('"series" needs a name and a whole-number part');
+  }
+  const project = data.series?.project;
+  if (
+    project !== undefined &&
+    (typeof project?.name !== 'string' || typeof project?.url !== 'string')
+  ) {
+    fail('"series.project" needs a name and a url');
   }
   if (data.service !== undefined && !getService(data.service)) {
     fail(
