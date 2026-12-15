@@ -12,6 +12,16 @@ const projects: ProjectItemProps[] = [
         `,
   },
   {
+    title: 'willy',
+    link: 'https://github.com/a-h-i/willy',
+    tags: ['TypeScript', 'Bun', 'Hono', 'React', 'NATS', 'MCP', 'Ollama'],
+    description: `
+    A local AI sales assistant for a small consulting team.
+    Pipelines you edit find companies, collect findings that each cite their source, and rate the fit for each service you sell.
+    It runs on local models through Ollama, and your own assistant drafts outreach over MCP.
+    `,
+  },
+  {
     title: 'Bugsink App for Grafana',
     link: 'https://github.com/a-h-i/grafana-bugsink-app',
     tags: ['Go', 'TypeScript', 'React', 'Grafana', 'Observability'],
@@ -53,57 +63,6 @@ const projects: ProjectItemProps[] = [
       'Python parser libraries for the SPDX format. Built as part of Google Summer of Code 2014.',
     link: 'https://github.com/ah450/spdx-tools-python',
     tags: ['Python'],
-  },
-  {
-    title: 'Proteus',
-    description: `
-        Speech recognition library generator based on pocketsphinx for multiple
-        `,
-    tags: ['C++'],
-    link: 'https://github.com/ah450/proteus',
-  },
-  {
-    title: 'Responder',
-    link: 'https://github.com/ah450/responder',
-    tags: ['Ruby', 'Sinatra'],
-    description: `
-        Auto deployment from github web hooks. Created before things like fluxCD were widely available.
-        `,
-  },
-  {
-    title: 'SIFT',
-    link: 'https://github.com/ah450/SIFT',
-    tags: ['C++', 'Computer vision', 'Image processing'],
-    description: `
-        SIFT feature detector and descriptor.
-        `,
-  },
-  {
-    title: 'Ngmedia',
-    link: 'https://github.com/ah450/ngmedia',
-    tags: ['JavaScript', 'AngularJS'],
-    description:
-      'Angular directive to remove elements based on media query match',
-  },
-  {
-    title: 'Rootkit',
-    link: 'https://github.com/ah450/rootkit',
-    tags: ['C++', 'Kernel', 'Linux'],
-    description: 'Rootkit for linux kernel 3.x',
-  },
-  {
-    title: 'Unification',
-    tags: ['Python', 'Logic'],
-    description: 'FOPL unification and CNF conversion using python',
-    link: 'https://github.com/ah450/unification',
-  },
-  {
-    title: 'Evaluator',
-    description: `
-        Java student assignment submission, evaluator and tracker for the German University in Cairo
-        `,
-    link: 'https://github.com/ah450/evaluator',
-    tags: ['CoffeeScript', 'JavaScript', 'Ruby', 'Ruby on Rails'],
   },
 ];
 
