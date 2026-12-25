@@ -133,6 +133,24 @@ new aws.route53.Record('dkim-zoho-mail-2048', {
   ],
 });
 
+new aws.route53.Record('dkim-zeptomail', {
+  zoneId: zone.zoneId,
+  name: `2923132._domainkey.${domain}`,
+  type: 'TXT',
+  ttl: 3600,
+  records: [
+    'k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCE/2h3zcAw1w7GIxUpfrdXBAZCTkLPn0uUuljeY5ZWHlBmxpwT02U/LhTInojAbQyOARuaSZVSwTSYZMaq/1V36G6fu+0FbrKmy9zf7CDhC+ExbEJFSkNVE8g8D+X0ldMSagWjQWkM2/xTVmtxRPjcReODco6vUiDrSAyBf23tbQIDAQAB',
+  ],
+});
+
+new aws.route53.Record('bounce-zeptomail', {
+  zoneId: zone.zoneId,
+  name: `bounce-zem.${domain}`,
+  type: 'CNAME',
+  ttl: 3600,
+  records: ['cluster89.zeptomail.eu'],
+});
+
 new aws.route53.Record('dmarc', {
   zoneId: zone.zoneId,
   name: `_dmarc.${domain}`,
