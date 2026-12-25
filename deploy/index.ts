@@ -112,16 +112,6 @@ new aws.route53.Record('apex-mx', {
   records: ['10 mx.zoho.eu', '20 mx2.zoho.eu', '50 mx3.zoho.eu'],
 });
 
-new aws.route53.Record('dkim-zoho-mail', {
-  zoneId: zone.zoneId,
-  name: `zmail._domainkey.${domain}`,
-  type: 'TXT',
-  ttl: 3600,
-  records: [
-    'v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCL8IzMlKK6NccKEgSIQ6sjv7uz1n7ZQJhUh9hKlRjjv31myXYWZdw85/+x3sBoINuN9DL2mNlYSIhn/cHXeUxm9AFD8L6oFhu5K7Z9PbgTb6n80nUf5Rs2cDNIDt0N+EN557iJFK1hmu+WXMGmz1j45qXLJRM4xZouT0ckmnAZYQIDAQAB',
-  ],
-});
-
 // A TXT string holds at most 255 characters, so the key is split with `""`.
 new aws.route53.Record('dkim-zoho-mail-2048', {
   zoneId: zone.zoneId,
