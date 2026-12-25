@@ -122,6 +122,17 @@ new aws.route53.Record('dkim-zoho-mail', {
   ],
 });
 
+// A TXT string holds at most 255 characters, so the key is split with `""`.
+new aws.route53.Record('dkim-zoho-mail-2048', {
+  zoneId: zone.zoneId,
+  name: `zoho2048._domainkey.${domain}`,
+  type: 'TXT',
+  ttl: 3600,
+  records: [
+    'v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsHek3w5tJkBUdTHJvL52W+PL0mazIkPNzGv8lWCVsWTaNQNRs7Gj2B97thzfLbruIZ1Zmsl/bpy53Tms3YvA/bMrIf08NxXM9Xd2QQCBYHlkzo+M86qUah1mxa9XJ5sGYGaUN+tjYBnkeGbCUEkNxsyu4T/tuKQWf4GLPMeHNDZaTyNq+tjr3hFXIGBd""lQlgQfUblDGwDHpkXcvP++drU6IqrWR3ONlmBbD6exMi3fQJhGBtchlt6lbvfRcfd0Cx1REkTiTIp9rSQBHd2QahUiGR0G1QYz4Vxx4rmKpD5ZB2+VCRMe4TmoiMQfCFnanf4AgcGfQm2lRvh/q5qJifRwIDAQAB',
+  ],
+});
+
 new aws.route53.Record('dkim-zeptomail', {
   zoneId: zone.zoneId,
   name: `2923132._domainkey.${domain}`,
@@ -145,7 +156,7 @@ new aws.route53.Record('dmarc', {
   name: `_dmarc.${domain}`,
   type: 'TXT',
   ttl: 3600,
-  records: ['v=DMARC1; p=quarantine'],
+  records: ['v=DMARC1; p=quarantine; rua=mailto:dmarc@ahm3dhisham.com'],
 });
 
 // Only Amplify apps in this account and region may assume the role.
